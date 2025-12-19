@@ -1,5 +1,6 @@
 import './TrackPage.css';
 import { Header } from '../components/header';
+import { Link } from 'react-router';
 
 export function TrackPage() {
   return (
