@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body {
+      font-family: Arial;
+    }
+
+    p {
+      font-size: 25px;
+    }
+
+    .input-email, .input-password {
+      display: block;
+      padding: 8px;
+      padding-left: 15px;
+      width: 210px;
+      border-width: 1px;
+      border-color: grey;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background-color: rgb(0, 123, 255);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 10px 15px;
+      margin-right: 5px;
+      margin-top: 10px;
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="js-container"></div>
+
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+  <script type="text/babel">
+    function App() {
+      return (
+        <>
+          <p>Hello, welcome to my website</p>
+          <input placeholder="Email" className="input-email" />
+          <input placeholder="Password" className="input-password" />
+          <button>Login</button>
+          <button>Sign up</button>
+        </>
+      );
+    }
+    const container = document.querySelector('.js-container');
+    ReactDOM.createRoot(container).render(<App />);
+  </script>
+</body>
+</html>
