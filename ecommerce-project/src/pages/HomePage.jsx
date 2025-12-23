@@ -1,14 +1,19 @@
 import axios from 'axios';
+import { useEffect, useState } from 'react';
 import { Header } from '../components/header';
 import CheckMark from '../assets/icons/checkmark.png';
-import { products } from '../../startingcode/data/products';
 import './HomePage.css';
 
 export function HomePage() {
-  fetch('http://localhost:3000/api/products')
-    .then((response) => {
-      console.log(response.data);
-    });
+  const [products, setProduts] = useState([]);
+
+  useEffect(() => {
+    axios.get('http://localhost:3000/api/products')
+      .then((response) => {
+        setProduts(response.data);
+      });
+  }, []);
+  
 
   return (
     <>
