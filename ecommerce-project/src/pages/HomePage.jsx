@@ -4,21 +4,14 @@ import { Header } from '../components/header';
 import CheckMark from '../assets/icons/checkmark.png';
 import './HomePage.css';
 
-export function HomePage() {
+export function HomePage({ cart }) {
   const [products, setProduts] = useState([]);
-  const [cart, setCart] = useState([]);
 
   useEffect(() => {
     axios.get('/api/products')
       .then((response) => {
         setProduts(response.data);
       });
-
-    axios.get('/api/cart-items')
-      .then((response) => {
-        setCart(response.data);
-      });
-
   }, []);
   
 
