@@ -1,8 +1,10 @@
-import './TrackPage.css';
 import { Header } from '../components/Header';
-import { Link } from 'react-router';
+import { Link, useParams } from 'react-router';
+import './TrackPage.css';
 
 export function TrackPage({ cart }) {
+  const { orderId, productId } = useParams();
+  
   return (
     <>
       <title>Tracking</title>
