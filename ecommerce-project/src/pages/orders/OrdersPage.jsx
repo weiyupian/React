@@ -1,10 +1,10 @@
 import axios from 'axios';
 import dayjs from 'dayjs';
-import { formatMoney } from '../utils/money';
+import { formatMoney } from '../../utils/money';
 import { useEffect, useState, Fragment } from 'react';
-import { Header } from '../components/header';
+import { Header } from '../../components/header';
 import { Link } from 'react-router';
-import BuyAgain from '../assets/icons/buy-again.png'
+import BuyAgain from '../../assets/icons/buy-again.png'
 import './OrdersPage.css';
 
 export function OrdersPage({ cart }) {
