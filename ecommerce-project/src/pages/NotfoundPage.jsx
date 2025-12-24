@@ -1,4 +1,4 @@
-import { Header } from "../components/header";
+import { Header } from "../components/Header";
 import './NotfoundPage.css';
 
 export function NotfoundPage() {
