@@ -28,6 +28,14 @@ export function TrackPage({ cart }) {
     return orderProduct.productId === productId;
   });
 
+  const totalDeliveryTimeMs = orderProduct.estimatedDeliveryTimeMs - order.orderTimeMs;
+  const timePassedMs = dayjs().valueOf() - order.orderTimeMs;
+  let deliveryPercent = (timePassedMs / totalDeliveryTimeMs) * 0.5;
+
+  if (deliveryPercent > 100) {
+    deliveryPercent = 100;
+  }
+
   return (
     <>
       <title>Tracking</title>
@@ -69,7 +77,10 @@ export function TrackPage({ cart }) {
           </div>
 
           <div className="progress-bar-container">
-            <div className="progress-bar"></div>
+            <div 
+              className="progress-bar"
+              style={{ width:`${deliveryPercent}%` }}
+            ></div>
           </div>
         </div>
       </div>
