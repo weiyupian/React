@@ -1,5 +1,5 @@
 import './Header.css'
-import { NavLink } from 'react-router';
+import { NavLink, useNavigate } from 'react-router';
 import CartIcon from '../assets/icons/cart-icon.png';
 import SearchIcon from '../assets/icons/search-icon.png';
 import LogoWhite from '../assets/logo-white.png';
@@ -7,6 +7,7 @@ import { useState } from 'react';
 
 export function Header({ cart }) {
   const [search, setSearch] = useState('');
+  const navigate = useNavigate();
 
   let totalQuantity = 0;
 
@@ -15,7 +16,7 @@ export function Header({ cart }) {
   });
 
   const searchProducts = () => {
-    console.log(search);
+    navigate(`/?search=${search}`);
   };
 
   const updateSearchInput = (event) => {
