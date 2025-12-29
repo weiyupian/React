@@ -29,6 +29,15 @@ export function CartItemDetails({ cartItem, loadCart }) {
     setQuantity(event.target.value);
   };
 
+  const onKeyDownInputQuantity = (event) => {
+    if (event.key === 'Enter') {
+      updateQuantity();
+    } else if (event.key === 'Escape') {
+      setQuantity(cartItem.quantity);
+      setUpdateState(false);
+    }
+  };
+
   return (
     <>
       <img className="product-image"
@@ -47,6 +56,7 @@ export function CartItemDetails({ cartItem, loadCart }) {
             <input
               value={quantity}
               onChange={inputQuantity}
+              onKeyDown={onKeyDownInputQuantity}
               className="quantity-textbox"
               type="text"
               style={{ opacity: updateState ? 1 : 0 }}
