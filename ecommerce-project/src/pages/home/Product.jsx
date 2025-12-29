@@ -5,6 +5,7 @@ import axios from "axios";
 
 export function Product({ product, loadCart }) {
   const [quantity, setQuantity] = useState(1);
+  const [addedState, setAddedState] = useState(false);
 
   const addToCart = async () => {
     await axios.post('/api/cart-items', {
@@ -12,12 +13,20 @@ export function Product({ product, loadCart }) {
       quantity
     });
     await loadCart();
+
+    setAddedState(true);
+    
+    setTimeout(() => {
+      setAddedState(false);
+    }, 2000);
   };
 
   const selectQuantity = (event) => {
     const quantitySelected = Number(event.target.value);
     setQuantity(quantitySelected);
   };
+
+
 
   return (
     <div className="product-container">
@@ -59,7 +68,10 @@ export function Product({ product, loadCart }) {
 
       <div className="product-spacer"></div>
 
-      <div className="added-to-cart">
+      <div 
+        className="added-to-cart"
+        style={{ opacity: addedState ? 1 : 0 }}
+      >
         <img src={CheckMark} />
         Added
       </div>
