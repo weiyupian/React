@@ -7,8 +7,6 @@ import './TrackPage.css';
 
 export function TrackPage({ cart }) {
   const { orderId, productId } = useParams();
-  console.log(orderId);
-  console.log(productId);
   const [order, setOrder] = useState(null);
 
   useEffect(() => {

@@ -8,6 +8,8 @@ import './App.css'
 import { NotfoundPage } from './pages/NotfoundPage';
 import { useEffect, useState } from 'react';
 
+window.axios = axios;
+
 function App() {
   const [cart, setCart] = useState([]);
 
