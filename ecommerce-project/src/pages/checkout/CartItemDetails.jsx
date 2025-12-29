@@ -4,19 +4,30 @@ import { useState } from "react";
 
 export function CartItemDetails({ cartItem, loadCart }) {
   const [updateState, setUpdateState] = useState(false);
+  const [quantity, setQuantity] = useState(cartItem.quantity);
 
   const deleteCartItem = async () => {
     await axios.delete(`/api/cart-items/${cartItem.productId}`);
     await loadCart();
   };
 
-  const updateQuantity = () => {
+  const updateQuantity = async () => {
     if (updateState) {
       setUpdateState(false);
+
+      await axios.put(`/api/cart-items/${cartItem.productId}`, {
+        quantity: Number(quantity),
+      });
+
+      await loadCart();
     } else {
       setUpdateState(true);
     }
-  };  
+  };
+
+  const inputQuantity = (event) => {
+    setQuantity(event.target.value);
+  };
 
   return (
     <>
@@ -32,15 +43,17 @@ export function CartItemDetails({ cartItem, loadCart }) {
         </div>
         <div className="product-quantity">
           <span>
-            Quantity: 
-            <input 
-              className="quantity-textbox" 
-              type="text" 
+            Quantity:
+            <input
+              value={quantity}
+              onChange={inputQuantity}
+              className="quantity-textbox"
+              type="text"
               style={{ opacity: updateState ? 1 : 0 }}
             />
             <span className="quantity-label">{cartItem.quantity}</span>
           </span>
-          <span 
+          <span
             className="update-quantity-link link-primary"
             onClick={updateQuantity}
           >
