@@ -73,5 +73,9 @@ describe('Product component', () => {
 
     const quantitySelector = screen.getByTestId('product-quantity-selector');
     expect(quantitySelector).toHaveValue('1');
+
+    const user = userEvent.setup();
+    await user.selectOptions(quantitySelector, '3');
+    expect(quantitySelector).toHaveValue('3');
   });
 });
