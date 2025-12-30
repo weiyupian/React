@@ -11,7 +11,8 @@ export function OrderSummary({ deliveryOptions, cart, loadCart }) {
             return deliveryOption.id === cartItem.deliveryOptionId;
           });
         return (
-          <div key={cartItem.productId} className="cart-item-container">
+          <div key={cartItem.productId} className="cart-item-container"
+            data-testid="cart-item-container">
             <DeliveryDate selectedDeliveryOption={selectedDeliveryOption} />
 
             <div className="cart-item-details-grid">
