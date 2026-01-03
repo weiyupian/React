@@ -1,4 +1,4 @@
-import React, { use, useEffect, useState } from "react";
+import React, { useState } from "react";
 import "./App.css";
 
 function App() {
@@ -59,7 +59,7 @@ function App() {
 
   return (
     <div className="calculator-wrapper">
-      <h1>Calculator</h1>
+      <h1 className="title">Calculator</h1>
 
       <div className="calculator">
         <div className="display">
